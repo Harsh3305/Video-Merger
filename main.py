@@ -1,3 +1,13 @@
+from PIL import Image
+
+# Pillow 10 removed Image.ANTIALIAS and the other resampling aliases that
+# moviepy 1.0.3 still uses for resize/rotate.
+if not hasattr(Image, "ANTIALIAS"):
+    Image.ANTIALIAS = Image.Resampling.LANCZOS
+    Image.BICUBIC = Image.Resampling.BICUBIC
+    Image.BILINEAR = Image.Resampling.BILINEAR
+    Image.NEAREST = Image.Resampling.NEAREST
+
 from moviepy.editor import *
 from flask import *
 import flask
